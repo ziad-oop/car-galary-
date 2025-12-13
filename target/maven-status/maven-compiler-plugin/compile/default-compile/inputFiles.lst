@@ -1,6 +1,10 @@
+C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\dao\CarDAO.java
+C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\dao\CustomerDAO.java
+C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\dao\ServiceDAO.java
 C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\db\DBconnection.java
-C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\gui\LoginGUI.java
+C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\gui\CarPanel.java
+C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\gui\CustomerPanel.java
+C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\gui\LoginForm.java
 C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\gui\MainApp.java
-C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\gui\MainGUI.java
-C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\models\Service.java
-C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\models\User.java
+C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\gui\MainForm.java
+C:\Users\Ziad\OneDrive\Documents\NetBeansProjects\Car_Galary\src\main\java\car_galary\com\gui\Service_Panel.java
