@@ -30,21 +30,296 @@ public class MainForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        logout = new javax.swing.JButton();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel16 = new javax.swing.JLabel();
+        rent = new javax.swing.JButton();
+        buy = new javax.swing.JButton();
+        employees = new javax.swing.JButton();
+        users = new javax.swing.JButton();
+        services = new javax.swing.JButton();
+        serviceH = new javax.swing.JButton();
+        rentalH = new javax.swing.JButton();
+        salesH = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setPreferredSize(new java.awt.Dimension(850, 500));
+
+        jPanel2.setBackground(new java.awt.Color(51, 153, 255));
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("HOME");
+
+        jLabel2.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel2.setFont(new java.awt.Font("Rockwell Condensed", 0, 80)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("CAR Galary");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel1)
+                .addGap(16, 16, 16))
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(87, 87, 87)
+                .addComponent(jLabel3)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(29, 29, 29)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        logout.setBackground(new java.awt.Color(51, 153, 255));
+        logout.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        logout.setForeground(new java.awt.Color(255, 255, 255));
+        logout.setText("logout");
+        logout.setBorder(new javax.swing.border.MatteBorder(null));
+        logout.addActionListener(this::logoutActionPerformed);
+
+        rent.setBackground(new java.awt.Color(51, 153, 255));
+        rent.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        rent.setForeground(new java.awt.Color(255, 255, 255));
+        rent.setText("RENT CAR");
+        rent.setBorder(new javax.swing.border.MatteBorder(null));
+        rent.setPreferredSize(new java.awt.Dimension(119, 60));
+        rent.addActionListener(this::rentActionPerformed);
+
+        buy.setBackground(new java.awt.Color(51, 153, 255));
+        buy.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        buy.setForeground(new java.awt.Color(255, 255, 255));
+        buy.setText("BUY CAR");
+        buy.setBorder(new javax.swing.border.MatteBorder(null));
+        buy.setPreferredSize(new java.awt.Dimension(104, 60));
+        buy.addActionListener(this::buyActionPerformed);
+
+        employees.setBackground(new java.awt.Color(51, 153, 255));
+        employees.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        employees.setForeground(new java.awt.Color(255, 255, 255));
+        employees.setText("EMPLOYEEs");
+        employees.setBorder(new javax.swing.border.MatteBorder(null));
+        employees.setPreferredSize(new java.awt.Dimension(133, 60));
+        employees.addActionListener(this::employeesActionPerformed);
+
+        users.setBackground(new java.awt.Color(51, 153, 255));
+        users.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        users.setForeground(new java.awt.Color(255, 255, 255));
+        users.setText("USERs");
+        users.setBorder(new javax.swing.border.MatteBorder(null));
+        users.setPreferredSize(new java.awt.Dimension(72, 6060));
+        users.addActionListener(this::usersActionPerformed);
+
+        services.setBackground(new java.awt.Color(51, 153, 255));
+        services.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        services.setForeground(new java.awt.Color(255, 255, 255));
+        services.setText("SERVICEs");
+        services.setBorder(new javax.swing.border.MatteBorder(null));
+        services.setPreferredSize(new java.awt.Dimension(107, 60));
+        services.addActionListener(this::servicesActionPerformed);
+
+        serviceH.setBackground(new java.awt.Color(51, 153, 255));
+        serviceH.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        serviceH.setForeground(new java.awt.Color(255, 255, 255));
+        serviceH.setText("Service History");
+        serviceH.setBorder(new javax.swing.border.MatteBorder(null));
+        serviceH.setPreferredSize(new java.awt.Dimension(171, 34));
+        serviceH.addActionListener(this::serviceHActionPerformed);
+
+        rentalH.setBackground(new java.awt.Color(51, 153, 255));
+        rentalH.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        rentalH.setForeground(new java.awt.Color(255, 255, 255));
+        rentalH.setText("Rental History");
+        rentalH.setBorder(new javax.swing.border.MatteBorder(null));
+        rentalH.setPreferredSize(new java.awt.Dimension(164, 34));
+        rentalH.addActionListener(this::rentalHActionPerformed);
+
+        salesH.setBackground(new java.awt.Color(51, 153, 255));
+        salesH.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        salesH.setForeground(new java.awt.Color(255, 255, 255));
+        salesH.setText("Sales History");
+        salesH.setBorder(new javax.swing.border.MatteBorder(null));
+        salesH.setPreferredSize(new java.awt.Dimension(148, 34));
+        salesH.addActionListener(this::salesHActionPerformed);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addGap(266, 266, 266)
+                            .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(jPanel1Layout.createSequentialGroup()
+                            .addGap(143, 143, 143)
+                            .addComponent(serviceH, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(20, 20, 20)
+                        .addComponent(users, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(31, 31, 31)
+                        .addComponent(employees, javax.swing.GroupLayout.PREFERRED_SIZE, 147, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(49, 49, 49)
+                        .addComponent(salesH, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(49, 49, 49)
+                        .addComponent(logout, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(35, 35, 35)
+                        .addComponent(services, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(rentalH, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(buy, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(42, 42, 42)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(rent, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addContainerGap(20, Short.MAX_VALUE))))
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(426, 426, 426)
+                .addComponent(jLabel7)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jLabel16)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, 122, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(users, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(employees, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(services, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(buy, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(rent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(34, 34, 34)
+                        .addComponent(jLabel9)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel7, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(salesH, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(rentalH, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(serviceH, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(81, 81, 81)
+                .addComponent(jLabel12)
+                .addGap(0, 0, 0)
+                .addComponent(logout, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(25, 25, 25))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void logoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logoutActionPerformed
+        // TODO add your handling code here:
+        this.dispose();
+    }//GEN-LAST:event_logoutActionPerformed
+
+    private void rentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rentActionPerformed
+        // TODO add your handling code here:
+        CarRentPanel rent = new CarRentPanel();
+        rent.setVisible(true);   // show new frame
+        this.dispose();          // close current frame
+
+    }//GEN-LAST:event_rentActionPerformed
+
+    private void buyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buyActionPerformed
+        // TODO add your handling code here:
+        CarSalePanle sale = new CarSalePanle();
+        sale.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_buyActionPerformed
+
+    private void employeesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_employeesActionPerformed
+        // TODO add your handling code here:
+        Employees  employee =new Employees();
+        employee.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_employeesActionPerformed
+
+    private void usersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_usersActionPerformed
+        // TODO add your handling code here:
+        UserPanel user = new UserPanel();
+        user.setVisible(true);
+    }//GEN-LAST:event_usersActionPerformed
+
+    private void servicesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_servicesActionPerformed
+        // TODO add your handling code here:
+        ServicePanel service = new ServicePanel();
+        service.setVisible(true);
+        this.dispose();
+        
+        
+    }//GEN-LAST:event_servicesActionPerformed
+
+    private void rentalHActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rentalHActionPerformed
+        // TODO add your handling code here:
+        RentalHistory rental= new RentalHistory();
+        rental.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_rentalHActionPerformed
+
+    private void salesHActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salesHActionPerformed
+        // TODO add your handling code here:
+        SalesHistory sales = new SalesHistory();
+        sales.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_salesHActionPerformed
+
+    private void serviceHActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_serviceHActionPerformed
+        // TODO add your handling code here:
+        ServiceHistory service = new ServiceHistory();
+        service.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_serviceHActionPerformed
 
     /**
      * @param args the command line arguments
@@ -72,5 +347,27 @@ public class MainForm extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton buy;
+    private javax.swing.JButton employees;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JButton logout;
+    private javax.swing.JButton rent;
+    private javax.swing.JButton rentalH;
+    private javax.swing.JButton salesH;
+    private javax.swing.JButton serviceH;
+    private javax.swing.JButton services;
+    private javax.swing.JButton users;
     // End of variables declaration//GEN-END:variables
+
+    private void setVisable(boolean b) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
 }
