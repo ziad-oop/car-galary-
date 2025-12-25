@@ -4,6 +4,11 @@
  */
 package car_galary.com.gui;
 
+import car_galary.com.db.DBconnection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Ziad
@@ -127,6 +132,15 @@ public class SalesHistory extends javax.swing.JFrame {
                 "ID", "car", "customer", "customer phone", "sale date", "sale price"
             }
         ));
+        sales_h_table.addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
+                sales_h_tableAncestorAdded(evt);
+            }
+            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
+            }
+            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
+            }
+        });
         jScrollPane1.setViewportView(sales_h_table);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -165,6 +179,30 @@ public class SalesHistory extends javax.swing.JFrame {
         main.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_homeActionPerformed
+
+    private void sales_h_tableAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_sales_h_tableAncestorAdded
+        // TODO add your handling code here:
+    DefaultTableModel model = (DefaultTableModel) sales_h_table.getModel();
+    model.setRowCount(0); // clear table
+
+    try {
+
+        ResultSet rs = DBconnection.executeQuery(
+            "SELECT sale_id,car_id, customer_name,customer_phone,sale_date,sale_price  from sales_history"
+        );
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getInt("sale_id"),
+                rs.getInt("car_id"),
+                rs.getString("customer_name"),
+                rs.getString("customer_phone"),
+                rs.getDate("sale_date"),
+                rs.getDouble("sale_price"),
+            });
+        }
+    } catch (SQLException e) {
+    }
+    }//GEN-LAST:event_sales_h_tableAncestorAdded
 
     /**
      * @param args the command line arguments

@@ -173,11 +173,37 @@ public class LoginForm extends javax.swing.JFrame {
 
     private void submitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitActionPerformed
         // TODO add your handling code here:
+        String user = username.getText();
+        String pass = new String(password.getPassword());
+
+        if (user.isEmpty() || pass.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please fill all fields");
+            return;
+        }
+
+        try (ResultSet rs = DBconnection.executeQuery(
+                "SELECT * FROM user WHERE username=? AND password=?",
+                user, pass)) {
+
+            if (rs != null && rs.next()) {
+                JOptionPane.showMessageDialog(this, "Allowed User :)");
+                MainForm home =new MainForm("");
+                home.setVisible(true);
+                this.dispose();
+            } else {
+                JOptionPane.showMessageDialog(this, "Invalid username or password :(");
+            }
+
+        } catch (SQLException ex) {
+        }
+
     }//GEN-LAST:event_submitActionPerformed
 
     private void clearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearActionPerformed
 
                     // TODO add your handling code here:
+                    username.setText("");
+                    password.setText("");
     }//GEN-LAST:event_clearActionPerformed
 
     private void passwordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_passwordActionPerformed

@@ -273,7 +273,7 @@ public class MainForm extends javax.swing.JFrame {
 
     private void buyActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_buyActionPerformed
         // TODO add your handling code here:
-        CarSalePanle sale = new CarSalePanle();
+        CarSalePanel sale = new CarSalePanel();
         sale.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_buyActionPerformed

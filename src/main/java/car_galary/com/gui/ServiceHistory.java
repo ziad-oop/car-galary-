@@ -4,6 +4,11 @@
  */
 package car_galary.com.gui;
 
+import car_galary.com.db.DBconnection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Ziad
@@ -127,6 +132,15 @@ public class ServiceHistory extends javax.swing.JFrame {
                 "ID", "service id", "customer", "customer phone", "service date", "cost"
             }
         ));
+        service_h_table.addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
+                service_h_tableAncestorAdded(evt);
+            }
+            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
+            }
+            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
+            }
+        });
         jScrollPane1.setViewportView(service_h_table);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -165,6 +179,31 @@ public class ServiceHistory extends javax.swing.JFrame {
         main.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_homeActionPerformed
+
+    private void service_h_tableAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_service_h_tableAncestorAdded
+        // TODO add your handling code here:
+    DefaultTableModel model = (DefaultTableModel) service_h_table.getModel();
+    model.setRowCount(0); // clear table
+
+    try {
+
+        ResultSet rs = DBconnection.executeQuery(
+            "SELECT service_history_id,service_id, customer_name,customer_phone,service_date,service_cost from service_history"
+        );
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getInt("service_history_id"),
+                rs.getInt("service_id"),
+                rs.getString("customer_name"),
+                rs.getString("customer_phone"),
+                rs.getDate("service_date"),
+                rs.getDouble("service_cost"),
+            });
+        }
+    } catch (SQLException e) {
+    }
+      
+    }//GEN-LAST:event_service_h_tableAncestorAdded
 
     /**
      * @param args the command line arguments

@@ -4,6 +4,11 @@
  */
 package car_galary.com.gui;
 
+import car_galary.com.db.DBconnection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Ziad
@@ -127,6 +132,15 @@ public class RentalHistory extends javax.swing.JFrame {
                 "ID", "car", "customer", "customer phone", "start date", "return date", "total cost"
             }
         ));
+        rental_h_table.addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent evt) {
+                rental_h_tableAncestorAdded(evt);
+            }
+            public void ancestorMoved(javax.swing.event.AncestorEvent evt) {
+            }
+            public void ancestorRemoved(javax.swing.event.AncestorEvent evt) {
+            }
+        });
         jScrollPane1.setViewportView(rental_h_table);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -165,6 +179,32 @@ public class RentalHistory extends javax.swing.JFrame {
         main.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_homeActionPerformed
+
+    private void rental_h_tableAncestorAdded(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_rental_h_tableAncestorAdded
+        // TODO add your handling code here:
+    DefaultTableModel model = (DefaultTableModel) rental_h_table.getModel();
+    model.setRowCount(0); // clear table
+
+    try {
+
+        ResultSet rs = DBconnection.executeQuery(
+            "SELECT rental_id,car_id, customer_name,customer_phone,rent_date,return_date,total_cost from rental_history"
+        );
+        while (rs.next()) {
+            model.addRow(new Object[]{
+                rs.getInt("rental_id"),
+                rs.getInt("car_id"),
+                rs.getString("customer_name"),
+                rs.getString("customer_phone"),
+                rs.getDate("rent_date"),
+                rs.getDate("return_date"),
+                rs.getDouble("total_cost"),
+            });
+        }
+    } catch (SQLException e) {
+    }
+        
+    }//GEN-LAST:event_rental_h_tableAncestorAdded
 
     /**
      * @param args the command line arguments

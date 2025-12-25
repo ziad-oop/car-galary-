@@ -12,7 +12,6 @@ public class DBconnection {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
         } catch (ClassNotFoundException e) {
-            e.printStackTrace();
         }
     }
 
@@ -20,7 +19,7 @@ public class DBconnection {
         return DriverManager.getConnection(URL, USER, PASS);
     }
 
-    // ================= SELECT =================
+    // selliction
     public static ResultSet executeQuery(String sql, Object... params) {
         try {
             Connection con = getConnection();
@@ -33,12 +32,11 @@ public class DBconnection {
             return ps.executeQuery();
 
         } catch (SQLException e) {
-            e.printStackTrace();
             return null;
         }
     }
 
-    // ================= INSERT / UPDATE / DELETE =================
+    // operations
     public static int executeUpdate(String sql, Object... params) {
         try (Connection con = getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -50,33 +48,7 @@ public class DBconnection {
             return ps.executeUpdate();
 
         } catch (SQLException e) {
-            e.printStackTrace();
             return -1;
         }
     }
 }
-
-//
-//SELECT example
-//ResultSet rs = DB.executeQuery(
-//    "SELECT * FROM cars_for_rent WHERE available = ?",
-//    true
-//);
-//
-//while (rs.next()) {
-//    System.out.println(rs.getString("brand"));
-//}
-
-//
-//INSERT example
-//DB.executeUpdate(
-//    "INSERT INTO rental_history (customer_name, service_date, service_cost) VALUES (?, ?, ?)",
-//    "Ahmed Ali", "2025-12-16", 250.00
-//);
-
-
-//
-//DB.executeUpdate(
-//    "UPDATE cars_for_rent SET available = ? WHERE car_id = ?",
-//    false, 3
-//);
